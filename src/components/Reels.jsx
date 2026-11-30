@@ -215,6 +215,7 @@ function Reels() {
                 isLoginLike={isLoginLike}
                 setIsLoginLike={setIsLoginLike}
                 mediaSrc={reel.mediaUrl}
+                type="mobileLike"
               />
               <Share
                 shareBoxStatus={shareBoxStatus}

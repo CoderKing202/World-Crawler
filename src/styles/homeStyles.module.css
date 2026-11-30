@@ -122,10 +122,8 @@
 }
  #homeMain{
     padding-top: 67px;
-    background-color: #f8e1e7;
     height: 87vh;    
-    overflow: auto;
-}   
+}  
 }
 @media(max-width:852px){
     .post{

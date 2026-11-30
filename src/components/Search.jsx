@@ -212,9 +212,11 @@ function Search({ isLogin }) {
                         id={searchStyles.content}
                         style={{ flexBasis: `${(1 / subArrayLength) * 100}%` }}
                         onMouseEnter={(e) => {
+                          e.target.muted = true;
                           e.target.play();
                         }}
                         onMouseLeave={(e) => {
+                          e.target.muted = false;
                           e.target.currentTime = 0;
                           e.target.pause();
                         }}

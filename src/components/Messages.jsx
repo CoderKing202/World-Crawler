@@ -6,7 +6,7 @@ import {
   useParams,
 } from "react-router-dom";
 import styles from "../styles/messageStyle.module.css";
-import io from "socket.io-client";
+import socket from "../../socket.js";
 import Conversations from "./Conversations";
 
 function Messages({ isLogin }) {
@@ -18,9 +18,6 @@ function Messages({ isLogin }) {
   const bottomRef = useRef();
   // creating reference so that we can scroll to thr bottom
   useEffect(() => {
-    const socket = io("http://localhost:5000", {
-      withCredentials: true,
-    });
     socket.on("newMessage", (newMessage) => {
       setChats((previousChat) => [...previousChat, newMessage]);
     });
@@ -91,7 +88,7 @@ function Messages({ isLogin }) {
         {/* structure for PC */}
         <div id={styles.messagePCBox}>
           <div id={styles.friends}>
-            <Conversations username={username}/>
+            <Conversations username={username} />
           </div>
           {/* structure for PC */}
           {/* elements for both */}
@@ -165,7 +162,7 @@ function Messages({ isLogin }) {
               onClick={toggleMobileSideMenu}
             />
           </div>
-          <Conversations username={username}/>
+          <Conversations username={username} />
         </div>
         {/* structure for Mobile */}
       </div>

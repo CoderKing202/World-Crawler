@@ -128,13 +128,13 @@ function User({ isLogin, setLogin }) {
         setLogin(isLoginResult.isLogin);
         if (isLoginResult.isLogin) {
           if (isLoginResult.username === username) {
+            console.log(contentType, contentId)
             if (
-              (contentType === "image" || contentId === "video") &&
+              (contentType === "image" || contentType === "video") &&
               contentId
             ) {
               navigate(`/profile/${contentType}/${contentId}`);
-            }
-            else{
+            } else {
               navigate(`/profile`);
             }
           }
@@ -143,9 +143,11 @@ function User({ isLogin, setLogin }) {
       const response = await fetch(`http://localhost:5000/user/${username}`, {
         credentials: "include",
       });
+      console.log(`http://localhost:5000/user/${username}`)
       const result = await response.json();
       if (result.success === true) {
         setUserDetails(result);
+        console.log(result.user.isFollowing)
         setIsFollowing(result.user.isFollowing);
       }
       console.log(result);
@@ -186,7 +188,11 @@ function User({ isLogin, setLogin }) {
   return (
     <>
       {popUpDetails.id !== "" ? (
-        <PopUpContent popUpDetails={popUpDetails} closePopUp={closePopUp} username={userDetails.user.username} />
+        <PopUpContent
+          popUpDetails={popUpDetails}
+          closePopUp={closePopUp}
+          username={userDetails.user.username}
+        />
       ) : (
         <></>
       )}
@@ -241,7 +247,7 @@ function User({ isLogin, setLogin }) {
                 <div
                   id={userStyles.userImage}
                   style={{
-                    backgroundImage: `url(${userDetails.user.profileImage})`,
+                    backgroundImage: `url(${userDetails.user.profileImage}), url("http://localhost:5173/World-Crawler/defaultUserImage.jpg")`,
                   }}
                 ></div>
               </div>

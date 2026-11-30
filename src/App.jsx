@@ -14,6 +14,7 @@ import ForgotPassword from "./components/ForgotPassword";
 import { useState } from "react";
 import User from "./components/User";
 import Messages from "./components/Messages";
+import Activity from "./components/UserActivity.jsx";
 
 function App() {
   const [isLogin, setLogin] = useState(false);
@@ -56,7 +57,7 @@ function App() {
             element={<Chats isLogin={isLogin} />}
           />
           <Route key="search" path={`/search`} element={<Search />} />
-        
+
           <Route
             key="signUp"
             path={`/signUp`}
@@ -72,14 +73,23 @@ function App() {
             path="forgotPassword"
             element={<ForgotPassword isLogin={isLogin} />}
           />
-          <Route path="/user/:username/:contentType?/:contentId?" key="/user/username" element={<User isLogin={isLogin} setLogin={setLogin}/>} />
+          <Route
+            path="/user/:username/:contentType?/:contentId?"
+            key="/user/username"
+            element={<User isLogin={isLogin} setLogin={setLogin} />}
+          />
           <Route
             key="profile"
             path={`/profile/:contentType?/:contentId?`}
             element={<Profile isLogin={isLogin} />}
           />
           {/* make the contentId and content type parameter optional */}
-          <Route key="messages" path="/messages/:username" element={<Messages isLogin={isLogin}/>}/>
+          <Route
+            key="messages"
+            path="/messages/:username"
+            element={<Messages isLogin={isLogin} />}
+          />
+          <Route key="userActivity" path="/activity" element={<Activity />} />
         </Routes>
       </Router>
     </>

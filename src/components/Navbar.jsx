@@ -1,11 +1,17 @@
 import React from "react";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import styles from "../styles/otherStyles.module.css"
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import styles from "../styles/otherStyles.module.css";
+import Notification from "./Notifications";
+import socket from "../../socket.js";
+import { useEffect } from "react";
 
 function Navbar({ isLogin, setLogin, setLoading }) {
+  const [chatNotificationCount, setChatNotificationCount] = useState(0);
   const navigate = useNavigate();
+  const location = useLocation()
   const [isVisible, setVisible] = useState(false);
+  const [notificationStatus, setNotificationState] = useState("close");
   const toggleDropDown = (e) => {
     e.stopPropagation();
     setVisible(!isVisible);
@@ -17,20 +23,54 @@ function Navbar({ isLogin, setLogin, setLoading }) {
   });
   const logOut = async () => {
     setLoading(true);
-    
+
     await fetch("http://localhost:5000/user/logout", {
       method: "POST",
       credentials: "include",
     });
+    socket.disconnect();
     //console.log("hello")
     setLoading(false);
-    navigate("/")
-    setLogin(false)
+    navigate("/");
+    setLogin(false);
   };
+  const openNotification = () => {
+    setNotificationState("open");
+  };
+  const closeNotification = () => {
+    setNotificationState("close");
+  };
+  useEffect(() => {
+    (async () => {
+       const isLoginResponse = await fetch(
+        `http://localhost:5000/user/isLogin`,
+        {
+          method: "POST",
+          credentials: "include",
+        },
+      );
+      const isLoginResult = await isLoginResponse.json();
+      
+       
+      if (isLoginResult.isLogin) {
+        const response = await fetch(
+          "http://localhost:5000/getUnseenConversations",
+          {
+            credentials: "include",
+          },
+        );
+        const result = await response.json();
+        if (result.success) {
+          setChatNotificationCount(result.unseenMessageFromEachConvo.length);
+          console.log(result.unseenMessageFromEachConvo.length);
+          
+        }
+      }
+    })();
+  }, [location.pathname]);
   return (
     <>
       <div>
-       
         <header>
           <nav className="navbar">
             <div id="logo">
@@ -51,13 +91,22 @@ function Navbar({ isLogin, setLogin, setLoading }) {
                 />
               </Link>
             </div>
-         
+
             <div id="menu">
               <Link to="/">Home</Link>
               <Link to="/reels">Reels</Link>
               {isLogin ? (
                 <>
-                  <Link to="/chats">Chat</Link>
+                  <div id={styles.chatNotificationBox}>
+                    {chatNotificationCount != 0 && (
+                      <div id={styles.chatNotification}>
+                        {chatNotificationCount}
+                      </div>
+                    )}
+                    <Link id={styles.chatLink} to="/chats">
+                      Chat
+                    </Link>
+                  </div>
                   <Link to="/profile">Profile</Link>
                 </>
               ) : (
@@ -97,15 +146,17 @@ function Navbar({ isLogin, setLogin, setLoading }) {
               )}
             </div>
             <div id={styles.notificationBell}>
-              {isLogin?<div id={styles.notification}>
-                3
-              </div>:<></>}
-              <img
-                style={{ cursor: "pointer" }}
-                id={styles.notification_img}
-                src={`${import.meta.env.BASE_URL}/notification_bell.png`}
-                alt="notification bell"
-              />
+              {isLogin ? (
+                <>
+                  <Notification
+                    notificationStatus={notificationStatus}
+                    closeNotification={closeNotification}
+                    openNotification={openNotification}
+                  />
+                </>
+              ) : (
+                <></>
+              )}
             </div>
           </nav>
         </header>

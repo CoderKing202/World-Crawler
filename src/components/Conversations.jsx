@@ -34,7 +34,7 @@ function Conversations({username}) {
   onClick={(e)=>{openConversation(e,conversation.username)}}
   >    <div className={styles.conversationsDetails}>
     {/* <img src={conversation.profileImage} */}
-     <img className={styles.profileImage} src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHQ3V29WLjT5GB2D7afLWVSshBhLM_FjlHMoLyTmIAHQ&s=10" alt="friends image" />
+     <img className={styles.profileImage} src={conversation.profileImage} onError={(e)=>{e.target.src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHQ3V29WLjT5GB2D7afLWVSshBhLM_FjlHMoLyTmIAHQ&s=10"}} alt="friends image" />
     {conversation.username}
    
     </div>

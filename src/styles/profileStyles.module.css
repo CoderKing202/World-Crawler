@@ -2,13 +2,12 @@
   overflow: auto;
 }
 
-
 #profileMessageBox,
 #userPopUpMenu {
   /* message box for error messages and showing password strength*/
   background-color: #e6e6e6;
   display: flex;
-  
+
   min-height: 100px;
   width: 300px;
   position: absolute;
@@ -16,7 +15,6 @@
   top: 10px;
   left: 50%;
   transform: translate(-50%);
-  
 }
 #userPopUpMenu {
   top: 50%;
@@ -48,7 +46,8 @@
   left: 0;
 }
 
-#followersInfo span:hover ,#followingInfo span:hover {
+#followersInfo span:hover,
+#followingInfo span:hover {
   color: blue;
   cursor: pointer;
 }
@@ -243,6 +242,15 @@
   cursor: pointer;
 }
 
+#activityButton {
+  position: absolute !important;
+  border: 2px solid black;
+  border-radius: 20%;
+  right: -40px;
+  top: 5.2px;
+  cursor: pointer;
+}
+
 #userContent {
   height: 100vh;
   width: 100vw;
@@ -425,33 +433,35 @@
 
 /* follower and following list*/
 
-#followerDiv img,#followingDiv img{
+#followerDiv img,
+#followingDiv img {
   height: 60px;
   width: 60px;
   border-radius: 50%;
   cursor: pointer;
 }
 
-#followerDiv span,#followingDiv span{
+#followerDiv span,
+#followingDiv span {
   cursor: pointer;
 }
 
-#followerDiv, #followingDiv{
-width: 90%;
-display: flex;
-flex-direction: row;
-align-items: center;
-justify-content: center;
-margin-top: 10px;
+#followerDiv,
+#followingDiv {
+  width: 90%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
 }
 
-#followerDiv span, #followingDiv span{
+#followerDiv span,
+#followingDiv span {
   font-size: 27px;
   margin-left: 15px;
 }
 /* follower and following list */
-
-
 
 @media (max-width: 867px) {
   #userInfoBox {
@@ -544,12 +554,10 @@ margin-top: 10px;
     width: 200px;
   }
   #editButton {
-    position: absolute;
     height: 13px;
     width: 13px;
     top: -4px;
     right: -12px;
-    cursor: pointer;
   }
 }
 @media (max-width: 730px) {

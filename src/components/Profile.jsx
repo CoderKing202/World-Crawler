@@ -11,6 +11,7 @@ import Reels from "./ReelsContent";
 import PopUpContent from "./PopUpContent";
 import FollowerList from "./FollowerList";
 import FollowingList from "./FollowingList";
+import { Activity } from "lucide-react";
 
 function Profile() {
   const navigate = useNavigate();
@@ -19,6 +20,9 @@ function Profile() {
   const showFollowerList = () => {
     setPopStatus("followerList");
   };
+  const openActivity = ()=>{
+    navigate("/activity")
+  }
   const showFollowingList = () => {
     setPopStatus("followingList");
   };
@@ -117,7 +121,11 @@ function Profile() {
   return (
     <>
       {popUpDetails.id !== "" ? (
-        <PopUpContent popUpDetails={popUpDetails} closePopUp={closePopUp} username={userDetails.user.username}/>
+        <PopUpContent
+          popUpDetails={popUpDetails}
+          closePopUp={closePopUp}
+          username={userDetails.user.username}
+        />
       ) : (
         <></>
       )}
@@ -255,7 +263,7 @@ function Profile() {
               <div
                 id={profileStyles.userImage}
                 style={{
-                  backgroundImage: `url(${userDetails.user.profileImage})`,
+                  backgroundImage: `url(${userDetails.user.profileImage}), url("http://localhost:5173/World-Crawler/defaultUserImage.jpg")`,
                 }}
               ></div>
             </div>
@@ -269,7 +277,17 @@ function Profile() {
                   onClick={() => {
                     openOperationWindow("editProfile");
                   }}
+                  title="edit Profile"
                 />
+                {/* <img src="/World-Crawler/activity.png" id={profileStyles.activityButton}/> */}
+                <span title="open Activity">
+                <Activity
+                  size="14"
+                  id={profileStyles.activityButton}
+                  onClick={openActivity}
+                  
+                />
+                </span>
               </span>
 
               <div id={profileStyles.contentInfo}>

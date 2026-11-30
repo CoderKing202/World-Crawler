@@ -62,6 +62,10 @@ function Share({
       });
     }
   };
+  const openNotification = () => {
+    setSelectedOptions("open");
+  };
+
   useEffect(() => {
     (async () => {
       const response = await fetch("http://localhost:5000/user/isLogin", {
@@ -97,11 +101,13 @@ function Share({
         username,
       }),
     });
-    setSentMessageStatus(true)
-    setTimeout(()=>{
-      setLoading(false);
-    },1000)
-    
+    const result = await response.json();
+    if (result.success) {
+      setSentMessageStatus(true);
+      setTimeout(() => {
+        setLoading(false);
+      }, 1000);
+    }
     for (let option of optionsMap.current.values()) {
       option.checked = false;
       toggleShareCheckBoxes({ target: option });
@@ -119,10 +125,14 @@ function Share({
       >
         {loading && (
           <div id={style.loadingBox}>
-            {!sentMessageStatus?<img
-              src="/World-Crawler/spinner-transparent.gif"
-              alt="loader gif"
-            />:<span>Sent</span>}
+            {!sentMessageStatus ? (
+              <img
+                src="/World-Crawler/spinner-transparent.gif"
+                alt="loader gif"
+              />
+            ) : (
+              <span>Sent</span>
+            )}
           </div>
         )}
         <img

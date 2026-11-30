@@ -4,13 +4,12 @@ import Comment from "./Comment";
 import Like from "./Like";
 import Share from "./Share";
 
-function PopUpContent({ popUpDetails, closePopUp,username }) {
+function PopUpContent({ popUpDetails, closePopUp, username }) {
   const [isLoginLike, setIsLoginLike] = useState(false);
   console.log(popUpDetails);
   const [src, setSrc] = useState(
     `http://localhost:5000/media/${popUpDetails.type}/${popUpDetails.id}`,
   );
-
   const [commentBoxStatus, setCommentBoxStatus] = useState(false);
   const [shareBoxStatus, setShareBoxStatus] = useState(false);
   return (
@@ -41,7 +40,9 @@ function PopUpContent({ popUpDetails, closePopUp,username }) {
             />
             // style={{border:"2px solid red"}}
           )}
-          <span>{popUpDetails.caption}</span>
+          <div id={style.captionBox}>
+            <span>{popUpDetails.caption}</span>
+          </div>
         </div>
         <div id={style.contentWidget}>
           <Like
