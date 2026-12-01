@@ -23,7 +23,7 @@ function Notification({
     const observer = new IntersectionObserver(
       async (entries) => {
         for (let entry of entries) {
-          console.log(entry.isIntersecting);
+          // console.log(entry.isIntersecting);
           if (entry.isIntersecting) {
             const response = await fetch(
               `http://localhost:5000/read?notificationId=${entry.target.dataset.notificationId}`,
@@ -34,7 +34,7 @@ function Notification({
             const result = await response.json();
             if (result.success) {
               notificationCount(result.notifications);
-              console.log("success");
+              // console.log("success");
             }
           }
         }
@@ -53,7 +53,7 @@ function Notification({
   useEffect(() => {
     socket.connect();
     const notificationSound = new Audio("/World-Crawler/notification.mp3");
-    console.log(notificationSound);
+    // console.log(notificationSound);
     socket.on("addNotification", (data) => {
       notificationSound.current = 0;
       notificationSound.play();
@@ -95,7 +95,7 @@ function Notification({
     })();
   }, []);
   const openNotificationLink = (mediaUrl, username, type = "generic") => {
-    console.log(mediaUrl, username);
+    // console.log(mediaUrl, username);
     let contentSplit = mediaUrl.split("/");
     // console.log(contentSplit);
     let contentId = contentSplit[contentSplit.length - 1];
@@ -108,7 +108,7 @@ function Notification({
     } else {
       notificationLink = `/user/${username}/${contentType}/${contentId}`;
     }
-    console.log(notificationLink);
+    // console.log(notificationLink);
     navigate(notificationLink);
   };
   return (
@@ -153,13 +153,13 @@ function Notification({
                 }}
                 className={styles.notification}
                 onClick={() => {
-                  console.log(notification);
+                  // console.log(notification);
                   // console.log(mediaUrl, username);
 
                   const senderUsername = notification.sender.username;
                   // console.log(mediaUrl, username);
                   if (notification.type === "follow") {
-                    console.log(senderUsername)
+                    // console.log(senderUsername)
                     openNotificationLink("", senderUsername, notification.type);
                   } else {
                     const username = notification.post.author.username;

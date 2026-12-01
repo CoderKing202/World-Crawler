@@ -8,8 +8,9 @@ import { useEffect } from "react";
 
 function Navbar({ isLogin, setLogin, setLoading }) {
   const [chatNotificationCount, setChatNotificationCount] = useState(0);
+  const [chatNotificationConv, setChatNotificationConv] = useState([]);
   const navigate = useNavigate();
-  const location = useLocation()
+  const location = useLocation();
   const [isVisible, setVisible] = useState(false);
   const [notificationStatus, setNotificationState] = useState("close");
   const toggleDropDown = (e) => {
@@ -41,8 +42,40 @@ function Navbar({ isLogin, setLogin, setLoading }) {
     setNotificationState("close");
   };
   useEffect(() => {
+    socket.on("unreadMessage", (data) => {
+      // console.log("Message Reached");
+      // console.log(data.conversation)
+      // console.log(chatNotificationConv)
+      setChatNotificationConv((prevChatNotificationConv) => {
+        // console.log(prevChatNotificationConv)
+        let unseenMessages = prevChatNotificationConv.filter(
+          (unseenMessage) => {
+            // console.log(unseenMessage.conversation);
+            return unseenMessage.conversation == data.newMessage.conversation;
+          },
+        );
+        // console.log(unseenMessages);
+        if (unseenMessages.length == 0) {
+          setChatNotificationCount(
+            (prevChatNotificationCount) => prevChatNotificationCount + 1,
+          );
+          const chatNotificationAudio = new Audio(
+            "/World-Crawler/newMessage.mp3",
+          );
+          chatNotificationAudio.play();
+          console.log([data.newMessage, ...prevChatNotificationConv])
+          return [data.newMessage, ...prevChatNotificationConv];
+        }
+        else{
+          return [...prevChatNotificationConv]
+        }
+      });
+    });
+  }, []);
+  // checking that is the conversation we recieved is not present in the current conversations who have received unseen messages
+  useEffect(() => {
     (async () => {
-       const isLoginResponse = await fetch(
+      const isLoginResponse = await fetch(
         `http://localhost:5000/user/isLogin`,
         {
           method: "POST",
@@ -50,8 +83,7 @@ function Navbar({ isLogin, setLogin, setLoading }) {
         },
       );
       const isLoginResult = await isLoginResponse.json();
-      
-       
+
       if (isLoginResult.isLogin) {
         const response = await fetch(
           "http://localhost:5000/getUnseenConversations",
@@ -62,8 +94,8 @@ function Navbar({ isLogin, setLogin, setLoading }) {
         const result = await response.json();
         if (result.success) {
           setChatNotificationCount(result.unseenMessageFromEachConvo.length);
-          console.log(result.unseenMessageFromEachConvo.length);
-          
+          // console.log(result.unseenMessageFromEachConvo);
+          setChatNotificationConv(result.unseenMessageFromEachConvo);
         }
       }
     })();

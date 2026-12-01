@@ -1,172 +1,231 @@
+
 import React, { useEffect, useRef, useState } from "react";
-import {
-  Link,
-  ScrollRestoration,
-  useNavigate,
-  useParams,
-} from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import styles from "../styles/messageStyle.module.css";
 import socket from "../../socket.js";
 import Conversations from "./Conversations";
 
 function Messages({ isLogin }) {
   const navigate = useNavigate();
+
   const [hamburgerMenuState, setHamburgerMenuState] = useState(true);
   const [message, setMessage] = useState("");
   const [chats, setChats] = useState([]);
+
   const { username } = useParams();
-  const bottomRef = useRef();
-  // creating reference so that we can scroll to thr bottom
+  const bottomRef = useRef(null);
+
+  // Listen for incoming messages
   useEffect(() => {
-    socket.on("newMessage", (newMessage) => {
+    const handleNewMessage = (newMessage) => {
       setChats((previousChat) => [...previousChat, newMessage]);
-    });
-    //console.log("run");
+    };
+
+    socket.on("newMessage", handleNewMessage);
+
     return () => {
-      socket.off("newMessage");
-      socket.disconnect();
+      socket.off("newMessage", handleNewMessage);
     };
   }, []);
+
+  // Check login
   useEffect(() => {
-    (async () => {
-      const response = await fetch("http://localhost:5000/user/isLogin", {
-        method: "POST",
-        credentials: "include",
-      });
+  (async () => {
+    try {
+      const response = await fetch(
+        "http://localhost:5000/user/isLogin",
+        {
+          method: "POST",
+          credentials: "include",
+        }
+      );
+
       const result = await response.json();
-      //console.log(result.isLogin);
+
       if (!result.isLogin) {
         navigate("/");
       }
-    })();
-  }, [isLogin]);
+    } catch (error) {
+      console.error(error);
+      navigate("/");
+    }
+  })();
+}, [navigate]);
+
+  // Fetch messages only when a conversation is selected
   useEffect(() => {
+    if (!username) {
+      setChats([]);
+      return;
+    }
+
+    let cancelled = false;
+
     (async () => {
-      //console.log(`http://localhost:5000/messages/${username}`);
-      const response = await fetch(
-        `http://localhost:5000/messages/${username}`,
-        {
-          credentials: "include",
-        },
-      );
-      const result = await response.json();
-      setChats(result.messages);
-      //console.log(result);
+      try {
+        const response = await fetch(
+          `http://localhost:5000/messages/${username}`,
+          { credentials: "include" }
+        );
+
+        const result = await response.json();
+
+        if (!cancelled) {
+          setChats(result.messages || []);
+        }
+      } catch (error) {
+        console.error("Error fetching messages:", error);
+      }
     })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [username]);
+
+  // Scroll to latest message
   useEffect(() => {
-    // useRef for handling sctoll to bottom
-    const BottomElement = bottomRef.current;
-    BottomElement.scrollIntoView();
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [chats]);
+
+  // Send message
   const sendMessage = async (e) => {
     e.preventDefault();
-    const response = await fetch("http://localhost:5000/message", {
-      method: "POST",
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        username,
-        message,
-      }),
-    });
-    const result = await response.json();
-    const newMessage = result.message || null;
 
-    if (newMessage) {
-      newMessage.isMine = true;
-      setChats((previousChats) => [...previousChats, newMessage]);
-      setMessage("");
+    if (!username || !message.trim()) return;
+
+    try {
+      const response = await fetch("http://localhost:5000/message", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username,
+          message,
+        }),
+      });
+
+      const result = await response.json();
+      const newMessage = result.message || null;
+
+      if (newMessage) {
+        newMessage.isMine = true;
+        setChats((previousChats) => [...previousChats, newMessage]);
+        setMessage("");
+      }
+    } catch (error) {
+      console.error("Error sending message:", error);
     }
   };
-  const toggleMobileSideMenu = () => {
-    setHamburgerMenuState(!hamburgerMenuState);
-  };
-  return (
-    <>
-      <div id={styles.messageBox}>
-        {/* structure for PC */}
-        <div id={styles.messagePCBox}>
-          <div id={styles.friends}>
-            <Conversations username={username} />
-          </div>
-          {/* structure for PC */}
-          {/* elements for both */}
-          <div id={styles.messages}>
-            <div id={styles.chatBox}>
-              <div id={styles.chatMessage}>
-                {chats.map((chat) => {
-                  return chat.isMine ? (
-                    <div
-                      key={chat._id}
-                      className={styles.chatLine}
-                      id={styles.chatSenderLine}
-                    >
-                      <div id={styles.senderChat}>{chat.content}</div>
-                    </div>
-                  ) : (
-                    <div
-                      key={chat._id}
-                      className={styles.chatLine}
-                      id={styles.chatReceiverLine}
-                    >
-                      <div id={styles.receiverChat}>{chat.content}</div>
-                    </div>
-                  );
-                })}
-                <div id={styles.bottomScrollElement} ref={bottomRef}>
-                  dsf
-                </div>
-              </div>
-            </div>
-            <form id={styles.chatWidget} onSubmit={sendMessage}>
-              <textarea
-                id={styles.chatText}
-                type="text"
-                name="message"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-              />
-              <button id={styles.sendButton}>Send</button>
-            </form>
 
-            <div id={styles.extraSpace}></div>
-          </div>
-        </div>
-        {/* elements for both */}
-        {/* structure for Mobile */}
-        <div
-          className={
-            hamburgerMenuState
-              ? styles.hamburgerPhoneMenu
-              : styles.hideHamburgerPhoneMenu
-          }
-          id={styles.hamburgerPhoneMenuId}
-          onClick={toggleMobileSideMenu}
-        >
-          ☰
-        </div>
-        <div
-          className={styles.phonesideMenuFriendsClass}
-          id={
-            hamburgerMenuState
-              ? styles.hidephonesideMenuFriends
-              : styles.showphonesideMenuFriends
-          }
-        >
-          <div id={styles.closeButtonBox}>
-            <img
-              src="/World-Crawler/closeBtn.png"
-              id={styles.closeButton}
-              onClick={toggleMobileSideMenu}
-            />
-          </div>
+  const toggleMobileSideMenu = () => {
+    setHamburgerMenuState((previous) => !previous);
+  };
+
+  return (
+    <div id={styles.messageBox}>
+
+      {/* Desktop conversation list */}
+      <div id={styles.messagePCBox}>
+        <div id={styles.friends}>
           <Conversations username={username} />
         </div>
-        {/* structure for Mobile */}
+
+        {/* Message panel */}
+        <div id={styles.messages}>
+
+          {username ? (
+            <>
+              <div id={styles.chatBox}>
+                <div id={styles.chatMessage}>
+                  {chats.map((chat) => (
+                    <div
+                      key={chat._id}
+                      className={styles.chatLine}
+                      id={
+                        chat.isMine
+                          ? styles.chatSenderLine
+                          : styles.chatReceiverLine
+                      }
+                    >
+                      <div
+                        id={
+                          chat.isMine
+                            ? styles.senderChat
+                            : styles.receiverChat
+                        }
+                      >
+                        {chat.content}
+                      </div>
+                    </div>
+                  ))}
+
+                  <div ref={bottomRef} />
+                </div>
+              </div>
+
+              <form id={styles.chatWidget} onSubmit={sendMessage}>
+                <textarea
+                  id={styles.chatText}
+                  name="message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Write a message..."
+                  required
+                />
+
+                <button id={styles.sendButton} type="submit">
+                  Send
+                </button>
+              </form>
+            </>
+          ) : (
+            <div id={styles.emptyChat}>
+              <div>
+                <h2>Your messages</h2>
+                <p>
+                  Select any conversation from the left side to start chatting.
+                </p>
+              </div>
+            </div>
+          )}
+
+        </div>
       </div>
-    </>
+
+      {/* Mobile hamburger */}
+      <div
+        className={
+          hamburgerMenuState
+            ? styles.hamburgerPhoneMenu
+            : styles.hideHamburgerPhoneMenu
+        }
+        id={styles.hamburgerPhoneMenuId}
+        onClick={toggleMobileSideMenu}
+      >
+        ☰
+      </div>
+
+      {/* Mobile conversation drawer */}
+      <div
+        className={`${styles.phonesideMenuFriendsClass} ${
+          hamburgerMenuState
+            ? styles.hidephonesideMenuFriends
+            : styles.showphonesideMenuFriends
+        }`}
+      >
+        <div id={styles.closeButtonBox}>
+          <img
+            src="/World-Crawler/closeBtn.png"
+            id={styles.closeButton}
+            onClick={toggleMobileSideMenu}
+            alt="Close menu"
+          />
+        </div>
+
+        <Conversations username={username} />
+      </div>
+    </div>
   );
 }
 

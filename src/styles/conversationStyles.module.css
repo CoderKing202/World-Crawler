@@ -1,28 +1,49 @@
-.conversation{
+
+.conversation {
     height: 80px;
-    /* border: 2px solid black; */
     cursor: pointer;
     display: flex;
     align-items: center;
     font-size: 20px;
 }
 
-.conversation:hover{
+.conversation:hover {
     background-color: #F1F5F9;
 }
-.profileImage{
+
+.profileImage {
     height: 50px;
     width: 50px;
     border-radius: 50%;
 }
 
-.conversationsDetails{
+.conversationsDetails {
     display: flex;
-    padding-left: 5px;
+    padding: 0 15px 0 5px;
     align-items: center;
-    gap: 5px;
+    gap: 10px;
+    width: 100%;
 }
-.conversation.active{
+
+/* Unread conversation */
+.conversation.unread {
+    background-color: #E0F2FE;
+    color: #0369A1;
+    font-weight: 600;
+}
+
+/* Blue circular indicator */
+.unreadIndicator {
+    height: 14px;
+    width: 14px;
+    min-width: 14px;
+    border-radius: 50%;
+    background-color: #3B82F6;
+    margin-left: auto;
+}
+
+/* Active conversation */
+.conversation.active {
     background-color: #DBEAFE;
     border: 2px solid #2563EB;
     color: #1D4ED8;

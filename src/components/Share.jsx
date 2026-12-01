@@ -12,7 +12,7 @@ function Share({
   username,
 }) {
   const [loading, setLoading] = useState(false);
-  console.log(username);
+  // console.log(username);
   const optionsMap = useRef(new Map());
   const [sentMessageStatus, setSentMessageStatus] = useState(false);
   const [shareList, setShareList] = useState([]);
@@ -42,7 +42,7 @@ function Share({
     });
     const result = await response.json();
     if (result.success) {
-      console.log(result.conversations);
+      // console.log(result.conversations);
       setShareList(result.conversations);
     }
   };
@@ -52,7 +52,7 @@ function Share({
   const toggleShareCheckBoxes = (e) => {
     if (e.target.checked) {
       setSelectedOptions((prev) => [...prev, e.target.name]);
-      console.log([...selectedOptions, e.target.name]);
+      // console.log([...selectedOptions, e.target.name]);
     } else {
       setSelectedOptions((prev) => {
         let optionsAfterRemovingUnCheckedOptions = prev.filter((option) => {
