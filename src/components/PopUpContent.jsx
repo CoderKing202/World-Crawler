@@ -3,12 +3,13 @@ import style from "../styles/uploadedContents.module.css";
 import Comment from "./Comment";
 import Like from "./Like";
 import Share from "./Share";
+import { API_URL } from "../config";
 
 function PopUpContent({ popUpDetails, closePopUp, username }) {
   const [isLoginLike, setIsLoginLike] = useState(false);
   console.log(popUpDetails);
   const [src, setSrc] = useState(
-    `http://localhost:5000/media/${popUpDetails.type}/${popUpDetails.id}`,
+    `${API_URL}/media/${popUpDetails.type}/${popUpDetails.id}`,
   );
   const [commentBoxStatus, setCommentBoxStatus] = useState(false);
   const [shareBoxStatus, setShareBoxStatus] = useState(false);

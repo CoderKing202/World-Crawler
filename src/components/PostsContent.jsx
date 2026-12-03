@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import style from "../styles/uploadedContents.module.css";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config";
 
 function PostsContent({ userDetails, openPopUp }) {
   const navigate = useNavigate();
@@ -51,14 +52,14 @@ function PostsContent({ userDetails, openPopUp }) {
     let response;
     if ((type == "newBegginings")) {
       response = await fetch(
-        `http://localhost:5000/upload/getContentsDetails/post/${userDetails.user.username}?page=1`,
+        `${API_URL}/upload/getContentsDetails/post/${userDetails.user.username}?page=1`,
         {
           credentials: "include",
         },
       );
     } else {
       response = await fetch(
-        `http://localhost:5000/upload/getContentsDetails/post/${userDetails.user.username}?page=${page}`,
+        `${API_URL}/upload/getContentsDetails/post/${userDetails.user.username}?page=${page}`,
         {
           credentials: "include",
         },

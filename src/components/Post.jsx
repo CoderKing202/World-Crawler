@@ -5,6 +5,7 @@ import Share from "./Share.jsx";
 import Comment from "./Comment.jsx";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { SITE_URL } from "../config.js";
 
 function Post({ content, fullCaptions, setFullCaptions, index, key }) {
   const [isLoginLike, setIsLoginLike] = useState(false);
@@ -47,11 +48,11 @@ function Post({ content, fullCaptions, setFullCaptions, index, key }) {
           src={
             content.author.profileImage
               ? content.author.profileImage
-              : "http://localhost:5173/World-Crawler/defaultUserImage.jpg"
+              : `${SITE_URL}/World-Crawler/defaultUserImage.jpg`
           }
           onError={(e) => {
             e.target.src =
-              "http://localhost:5173/World-Crawler/defaultUserImage.jpg";
+              `${SITE_URL}/World-Crawler/defaultUserImage.jpg`;
           }}
           onClick={handlePostClick}
         />

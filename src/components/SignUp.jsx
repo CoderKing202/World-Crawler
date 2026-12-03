@@ -6,6 +6,7 @@ import NormalSignUp from "./NormalSignUp";
 import ProfileSignUp from "./ProfileSignUp";
 import { useNavigate } from "react-router-dom";
 import { useEffect } from "react";
+import { API_URL,SITE_URL } from "../config";
 
 function SignUp({ setLoading,isLogin }) {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ function SignUp({ setLoading,isLogin }) {
     password: "",
     confirmPassword: "",
     userName: "",
-    profileImage: "http://localhost:5173/World-Crawler/defaultUserImage.jpg",
+    profileImage: `${SITE_URL}/World-Crawler/defaultUserImage.jpg`,
     profileImageFile: null,
     bio: "",
   });
@@ -66,7 +67,7 @@ function SignUp({ setLoading,isLogin }) {
         formData.append("profileImageFile", profileImageFile);
       }
       setLoading(true);
-      const response = await fetch("http://localhost:5000/user/signup", {
+      const response = await fetch(`${API_URL}/user/signup`, {
         method: "POST",
         body: formData,
         credentials: "include",

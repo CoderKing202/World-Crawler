@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import style from "../styles/profileStyles.module.css";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config";
 
 function FollowingList({ userDetails,closePopUp }) {
   const navigate = useNavigate()
@@ -9,7 +10,7 @@ function FollowingList({ userDetails,closePopUp }) {
   useEffect(() => {
     (async () => {
       const response = await fetch(
-        `http://localhost:5000/user/getFollowing?username=${userDetails.user.username}`,
+        `${API_URL}/user/getFollowing?username=${userDetails.user.username}`,
       );
       const result = await response.json();
       if (result.success) {

@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import activityStyles from "../styles/searchStyles.module.css";
 import PopUpContent from "./PopUpContent";
+import { API_URL } from "../config";
 
 function UserActivity() {
   const [contents, setContents] = useState([]);
@@ -76,7 +77,7 @@ function UserActivity() {
     setSearchText(e.target.value);
     if (e.target.value !== "") {
       const response = await fetch(
-        `http://localhost:5000/suggestion/${e.target.value}`,
+        `${API_URL}/suggestion/${e.target.value}`,
       );
       const result = await response.json();
       if (result.success === true) {
@@ -98,7 +99,7 @@ function UserActivity() {
   };
   const loadPosts = async () => {
     const response = await fetch(
-      `http://localhost:5000/upload/activityLikedPosts?page=${page}`,
+      `${API_URL}/upload/activityLikedPosts?page=${page}`,
       {
         credentials: "include",
       },
@@ -130,7 +131,7 @@ function UserActivity() {
   useEffect(() => {
     (async () => {
       const isLoginResponse = await fetch(
-        `http://localhost:5000/user/isLogin`,
+        `${API_URL}/user/isLogin`,
         {
           method: "POST",
           credentials: "include",

@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import profileStyles from "../styles/profileStyles.module.css";
 import { useRef, useState } from "react";
 import styles from "../styles/signupStyles.module.css";
+import { API_URL } from "../config";
 
 function UpdateProfile({ closePanel, userDetails, setUserDetails,activateTrigger}) {
   const [initialState, setInitialState] = useState({});
@@ -9,7 +10,7 @@ function UpdateProfile({ closePanel, userDetails, setUserDetails,activateTrigger
   const [imageUrl, setImageUrl] = useState();
   const [trigger, setTrigger] = useState(true);
   // trigger made for filling the edit form whenver there is updation
-
+  
   const [user, setUser] = useState({
     email: "",
     password: "",
@@ -62,7 +63,7 @@ function UpdateProfile({ closePanel, userDetails, setUserDetails,activateTrigger
     if ([...formData.keys()].length === 0) {
       return;
     } else {
-      const response = await fetch("http://localhost:5000/updateProfile", {
+      const response = await fetch(`${API_URL}/updateProfile`, {
         method: "POST",
         body: formData,
         credentials: "include",
@@ -80,7 +81,7 @@ function UpdateProfile({ closePanel, userDetails, setUserDetails,activateTrigger
 
   useEffect(() => {
     (async () => {
-      const response = await fetch("http://localhost:5000/user/getUser", {
+      const response = await fetch(`${API_URL}/user/getUser`, {
         credentials: "include",
       });
       const loggedInUser = await response.json();

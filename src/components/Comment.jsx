@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import style from "../styles/uploadedContents.module.css";
 import { Link, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
+import { API_URL, SITE_URL } from "../config";
 
 function Comment({
   commentBoxStatus,
@@ -31,7 +32,7 @@ function Comment({
     setCommentBoxStatus(true);
     setIsLoginLike(false);
     const commentsResponse = await fetch(
-      `http://localhost:5000/upload/getComments?src=${mediaSrc}`,
+      `${API_URL}/upload/getComments?src=${mediaSrc}`,
       {
         credentials: "include",
       },
@@ -48,7 +49,7 @@ function Comment({
   };
   const commentSubmit = async (e) => {
     e.preventDefault();
-    const response = await fetch("http://localhost:5000/upload/comment", {
+    const response = await fetch(`${API_URL}/upload/comment`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -73,7 +74,7 @@ function Comment({
   const [isLogin, setLogin] = useState(false);
   useEffect(() => {
     (async () => {
-      const response = await fetch("http://localhost:5000/user/isLogin", {
+      const response = await fetch(`${API_URL}/user/isLogin`, {
         method: "POST",
         credentials: "include",
       });
@@ -89,7 +90,7 @@ function Comment({
   //  const toggleLikeStatus = async () => {
   //     console.log(mediaSrc)
   //     if (likeStatus === false) {
-  //       const response = await fetch("http://localhost:5000/upload/likeContent", {
+  //       const response = await fetch(`${API_URL}/upload/likeContent`, {
   //         method: "POST",
   //         body: JSON.stringify({ src: mediaSrc }),
   //         headers:{"Content-Type":"application/json"},
@@ -97,7 +98,7 @@ function Comment({
   //       });
   //       setLikeStatus(true);
   //     } else {
-  //       const response = await fetch("http://localhost:5000/upload/unLikeContent", {
+  //       const response = await fetch(`${API_URL}/upload/unLikeContent`, {
   //         method: "POST",
   //         body: JSON.stringify({ src: mediaSrc }),
   //         credentials: "include",
@@ -108,7 +109,7 @@ function Comment({
   //   };
   //   useEffect(()=>{
   //     (async ()=>{
-  //       const response = await fetch(`http://localhost:5000/upload/likeStatus?src=${mediaSrc}`,{
+  //       const response = await fetch(`${API_URL}/upload/likeStatus?src=${mediaSrc}`,{
   //         credentials:"include",
   //         // body: JSON.stringify({ src: mediaSrc })
   //       })
@@ -158,7 +159,7 @@ function Comment({
                   >
                     <div id={style.commentUserDetail}>
                       <img src={comment.commentOwnerImage} alt="Comment Area"
-                      onError={(e)=>{e.target.src = "http://localhost:5173/World-Crawler/defaultUserImage.jpg"}}
+                      onError={(e)=>{e.target.src = `${SITE_URL}/World-Crawler/defaultUserImage.jpg`}}
                       />
                       <span>{comment.username}</span>
                     </div>

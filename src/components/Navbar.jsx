@@ -5,12 +5,13 @@ import styles from "../styles/otherStyles.module.css";
 import Notification from "./Notifications";
 import socket from "../../socket.js";
 import { useEffect } from "react";
+import { API_URL } from "../config.js";
 
 function Navbar({ isLogin, setLogin, setLoading }) {
+  const pathObject = useLocation();
   const [chatNotificationCount, setChatNotificationCount] = useState(0);
   const [chatNotificationConv, setChatNotificationConv] = useState([]);
   const navigate = useNavigate();
-  const location = useLocation();
   const [isVisible, setVisible] = useState(false);
   const [notificationStatus, setNotificationState] = useState("close");
   const toggleDropDown = (e) => {
@@ -25,7 +26,7 @@ function Navbar({ isLogin, setLogin, setLoading }) {
   const logOut = async () => {
     setLoading(true);
 
-    await fetch("http://localhost:5000/user/logout", {
+    await fetch(`${API_URL}/user/logout`, {
       method: "POST",
       credentials: "include",
     });
@@ -41,56 +42,115 @@ function Navbar({ isLogin, setLogin, setLoading }) {
   const closeNotification = () => {
     setNotificationState("close");
   };
-  useEffect(() => {
-    socket.on("unreadMessage", (data) => {
-      // console.log("Message Reached");
-      // console.log(data.conversation)
-      // console.log(chatNotificationConv)
-      setChatNotificationConv((prevChatNotificationConv) => {
-        // console.log(prevChatNotificationConv)
-        let unseenMessages = prevChatNotificationConv.filter(
-          (unseenMessage) => {
-            // console.log(unseenMessage.conversation);
-            return unseenMessage.conversation == data.newMessage.conversation;
-          },
-        );
-        // console.log(unseenMessages);
-        if (unseenMessages.length == 0) {
-          setChatNotificationCount(
-            (prevChatNotificationCount) => prevChatNotificationCount + 1,
-          );
-          const chatNotificationAudio = new Audio(
-            "/World-Crawler/newMessage.mp3",
-          );
-          chatNotificationAudio.play();
-          console.log([data.newMessage, ...prevChatNotificationConv])
-          return [data.newMessage, ...prevChatNotificationConv];
-        }
-        else{
-          return [...prevChatNotificationConv]
-        }
+ // Load unread conversations
+useEffect(() => {
+  if (!isLogin) {
+    setChatNotificationConv([]);
+    setChatNotificationCount(0);
+    return;
+  }
+
+  let cancelled = false;
+
+  const fetchUnreadConversations = async () => {
+    try {
+      const response = await fetch(`${API_URL}/getUnseenConversations`, {
+        credentials: "include",
       });
-    });
-  }, []);
+
+      const result = await response.json();
+
+      if (result.success && !cancelled) {
+        setChatNotificationConv(result.unseenMessageFromEachConvo);
+        setChatNotificationCount(
+          result.unseenMessageFromEachConvo.length
+        );
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  fetchUnreadConversations();
+
+  return () => {
+    cancelled = true;
+  };
+}, [isLogin, pathObject.pathname]);
+
+// Handle incoming messages
+useEffect(() => {
+  if (!isLogin) return;
+
+  const handleUnreadMessage = async (data) => {
+    const senderName = data.senderName;
+
+    if (!senderName) return;
+
+    const isCurrentChat =
+      pathObject.pathname === `/messages/${senderName}`;
+
+    if (isCurrentChat) {
+      // Current conversation: mark message as read.
+      try {
+        await fetch(`${API_URL}/readMessage`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            message: data.newMessage,
+          }),
+        });
+      } catch (error) {
+        console.error(error);
+      }
+
+      return;
+    }
+
+    // Check whether this conversation is already unread.
+    const alreadyUnread = chatNotificationConv.some(
+      (conversation) =>
+        conversation.conversation === data.newMessage.conversation
+    );
+
+    if (!alreadyUnread) {
+      setChatNotificationConv((prev) => [
+        ...prev,
+        data.newMessage,
+      ]);
+
+      setChatNotificationCount((prev) => prev + 1);
+
+      const audio = new Audio(
+        `${import.meta.env.BASE_URL}newMessage.mp3`
+      );
+
+      audio.play().catch(() => {});
+    }
+  };
+
+  socket.on("unreadMessage", handleUnreadMessage);
+
+  return () => {
+    socket.off("unreadMessage", handleUnreadMessage);
+  };
+}, [isLogin, pathObject.pathname, chatNotificationConv]);
   // checking that is the conversation we recieved is not present in the current conversations who have received unseen messages
   useEffect(() => {
     (async () => {
-      const isLoginResponse = await fetch(
-        `http://localhost:5000/user/isLogin`,
-        {
-          method: "POST",
-          credentials: "include",
-        },
-      );
+      const isLoginResponse = await fetch(`${API_URL}/user/isLogin`, {
+        method: "POST",
+        credentials: "include",
+      });
       const isLoginResult = await isLoginResponse.json();
 
       if (isLoginResult.isLogin) {
-        const response = await fetch(
-          "http://localhost:5000/getUnseenConversations",
-          {
-            credentials: "include",
-          },
-        );
+        const response = await fetch(`${API_URL}/getUnseenConversations`, {
+          credentials: "include",
+        });
         const result = await response.json();
         if (result.success) {
           setChatNotificationCount(result.unseenMessageFromEachConvo.length);
@@ -99,7 +159,7 @@ function Navbar({ isLogin, setLogin, setLoading }) {
         }
       }
     })();
-  }, [location.pathname]);
+  }, [pathObject.pathname]);
   return (
     <>
       <div>

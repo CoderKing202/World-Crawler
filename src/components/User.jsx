@@ -7,6 +7,8 @@ import FollowingList from "./FollowingList";
 import Posts from "./PostsContent";
 import Reels from "./ReelsContent";
 import PopUpContent from "./PopUpContent";
+import { API_URL,SITE_URL } from "../config";
+
 
 function User({ isLogin, setLogin }) {
   const navigate = useNavigate();
@@ -32,7 +34,7 @@ function User({ isLogin, setLogin }) {
 
   const follow = async () => {
     if (isLogin) {
-      const response = await fetch("http://localhost:5000/user/follow", {
+      const response = await fetch(`${API_URL}/user/follow`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -72,7 +74,7 @@ function User({ isLogin, setLogin }) {
     }
   };
   const unFollow = async () => {
-    const response = await fetch("http://localhost:5000/user/unFollow", {
+    const response = await fetch(`${API_URL}/user/unFollow`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -115,7 +117,7 @@ function User({ isLogin, setLogin }) {
   useEffect(() => {
     (async () => {
       const isLoginResponse = await fetch(
-        `http://localhost:5000/user/isLogin`,
+        `${API_URL}/user/isLogin`,
         {
           method: "POST",
           credentials: "include",
@@ -140,10 +142,10 @@ function User({ isLogin, setLogin }) {
           }
         }
       }
-      const response = await fetch(`http://localhost:5000/user/${username}`, {
+      const response = await fetch(`${API_URL}/user/${username}`, {
         credentials: "include",
       });
-      console.log(`http://localhost:5000/user/${username}`)
+      console.log(`${API_URL}/user/${username}`)
       const result = await response.json();
       if (result.success === true) {
         setUserDetails(result);
@@ -154,7 +156,7 @@ function User({ isLogin, setLogin }) {
       // //console.log(result.user.profileImage)
     })();
   }, [username]);
-  //console.log(new URL("http:/localhost:5000/media/image/123", location.href).href)
+  //console.log(new URL(`${API_URL}/media/image/123`, location.href).href)
   const login = () => {
     navigate("/login");
   };
@@ -170,7 +172,7 @@ function User({ isLogin, setLogin }) {
       // console.log(contentId,contentType)
       if (contentId && contentType) {
         const response = await fetch(
-          `http://localhost:5000/upload/getContentDetail?contentId=${contentId}&contentType=${contentType}&username=${username}`,
+          `${API_URL}/upload/getContentDetail?contentId=${contentId}&contentType=${contentType}&username=${username}`,
         );
         const result = await response.json();
         console.log(result);
@@ -247,7 +249,7 @@ function User({ isLogin, setLogin }) {
                 <div
                   id={userStyles.userImage}
                   style={{
-                    backgroundImage: `url(${userDetails.user.profileImage}), url("http://localhost:5173/World-Crawler/defaultUserImage.jpg")`,
+                    backgroundImage: `url(${userDetails.user.profileImage}), url("${SITE_URL}/World-Crawler/defaultUserImage.jpg")`,
                   }}
                 ></div>
               </div>

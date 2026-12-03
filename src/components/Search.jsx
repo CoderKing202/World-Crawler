@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import searchStyles from "../styles/searchStyles.module.css";
 import PopUpContent from "./PopUpContent";
+import { API_URL } from "../config";
 
 function Search({ isLogin }) {
   const [contents, setContents] = useState([]);
@@ -75,7 +76,7 @@ function Search({ isLogin }) {
     setSearchText(e.target.value);
     if (e.target.value !== "") {
       const response = await fetch(
-        `http://localhost:5000/suggestion/${e.target.value}`,
+        `${API_URL}/suggestion/${e.target.value}`,
       );
       const result = await response.json();
       if (result.success === true) {
@@ -97,7 +98,7 @@ function Search({ isLogin }) {
   };
   const loadPosts = async () => {
     const response = await fetch(
-      `http://localhost:5000/upload/getSearchPagePosts?page=${page}`,
+      `${API_URL}/upload/getSearchPagePosts?page=${page}`,
       // {
       //   credentials: "include",
       // }, reseach later

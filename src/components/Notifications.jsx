@@ -3,6 +3,7 @@ import styles from "../styles/otherStyles.module.css";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import socket from "../../socket.js";
+import { API_URL } from "../config.js";
 
 function Notification({
   notificationStatus,
@@ -26,7 +27,7 @@ function Notification({
           // console.log(entry.isIntersecting);
           if (entry.isIntersecting) {
             const response = await fetch(
-              `http://localhost:5000/read?notificationId=${entry.target.dataset.notificationId}`,
+              `${API_URL}/read?notificationId=${entry.target.dataset.notificationId}`,
               {
                 credentials: "include",
               },
@@ -83,13 +84,13 @@ function Notification({
   }, []);
   useEffect(() => {
     (async () => {
-      const response = await fetch("http://localhost:5000/getNotification", {
+      const response = await fetch(`${API_URL}/getNotification`, {
         credentials: "include",
       });
       const result = await response.json(response);
       if (result.success) {
         setNotifications(result.notifications);
-        console.log(result.notifications);
+        // console.log(result.notifications);
         notificationCount(result.notifications);
       }
     })();

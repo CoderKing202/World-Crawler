@@ -3,6 +3,7 @@ import "../styles/loginStyles.css"
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useNavigate } from 'react-router-dom'
+import { API_URL } from '../config'
 
 function Login({setLoading,isLogin}) {
   const navigate = useNavigate()
@@ -30,7 +31,7 @@ function Login({setLoading,isLogin}) {
     formData.append("password",credentials.password)
     // sending login request
     setLoading(true)
-    const response = await fetch("http://localhost:5000/user/login",{
+    const response = await fetch(`${API_URL}/user/login`,{
       method:"POST",
       body:formData,
       credentials:"include"  

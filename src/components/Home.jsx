@@ -5,7 +5,7 @@ import Like from "./Like.jsx";
 import Share from "./Share.jsx";
 import Comment from "./Comment.jsx";
 import { useRef } from "react";
-
+import { API_URL,SITE_URL } from "../config.js";
 import Post from "./Post.jsx";
 
 function Home({ isLogin }) {
@@ -19,7 +19,7 @@ function Home({ isLogin }) {
   const loadPosts = async () => {
     
     const response = await fetch(
-      `http://localhost:5000/upload/getHomePosts?page=${page}`,
+      `${API_URL}/upload/getHomePosts?page=${page}`,
       {
         credentials: "include",
       },
@@ -94,7 +94,7 @@ function Home({ isLogin }) {
             contents.length === 0 ? { display: "none" } : { display: "block" }
           }
         ></div>
-        {loadingRef.current?<img src="http://localhost:5173/World-Crawler/spinner-transparent.gif" alt="Content Loader Gif" style={{flexShrink:0, height:100}}/>:<></> }
+        {loadingRef.current?<img src={`${SITE_URL}/World-Crawler/spinner-transparent.gif`} alt="Content Loader Gif" style={{flexShrink:0, height:100}}/>:<></> }
       
 
       </div>

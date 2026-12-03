@@ -4,6 +4,7 @@ import Like from "./Like.jsx";
 import Share from "./Share.jsx";
 import Comment from "./Comment.jsx";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config.js";
 
 function Reels() {
   const [isLoginLike, setIsLoginLike] = useState(false);
@@ -22,7 +23,7 @@ function Reels() {
   const [page, setPage] = useState(1);
   const loadReels = async () => {
     const response = await fetch(
-      `http://localhost:5000/upload/getReels?page=${page}`,
+      `${API_URL}/upload/getReels?page=${page}`,
     );
     // console.log("Hello");
     const result = await response.json();

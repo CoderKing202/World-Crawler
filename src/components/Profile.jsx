@@ -12,6 +12,7 @@ import PopUpContent from "./PopUpContent";
 import FollowerList from "./FollowerList";
 import FollowingList from "./FollowingList";
 import { Activity } from "lucide-react";
+import { API_URL, SITE_URL } from "../config";
 
 function Profile() {
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ function Profile() {
   useEffect(() => {
     (async () => {
       const isLoginResponse = await fetch(
-        `http://localhost:5000/user/isLogin`,
+        `${API_URL}/user/isLogin`,
         {
           method: "POST",
           credentials: "include",
@@ -63,7 +64,7 @@ function Profile() {
         navigate("/login");
       }
       const response = await fetch(
-        `http://localhost:5000/user/${isLoginResult.username}`,
+        `${API_URL}/user/${isLoginResult.username}`,
       );
       const result = await response.json();
       if (result.success === true) {
@@ -84,7 +85,7 @@ function Profile() {
       console.log(contentId, contentType);
       if (contentId && contentType) {
         const response = await fetch(
-          `http://localhost:5000/upload/getContentDetail?contentId=${contentId}&contentType=${contentType}&username=${userDetails.user.username}`,
+          `${API_URL}/upload/getContentDetail?contentId=${contentId}&contentType=${contentType}&username=${userDetails.user.username}`,
         );
         const result = await response.json();
         console.log(result);
@@ -263,7 +264,7 @@ function Profile() {
               <div
                 id={profileStyles.userImage}
                 style={{
-                  backgroundImage: `url(${userDetails.user.profileImage}), url("http://localhost:5173/World-Crawler/defaultUserImage.jpg")`,
+                  backgroundImage: `url(${userDetails.user.profileImage}), url("${SITE_URL}/World-Crawler/defaultUserImage.jpg")`,
                 }}
               ></div>
             </div>

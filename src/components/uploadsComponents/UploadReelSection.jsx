@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import profileStyles from "../../styles/profileStyles.module.css";
 import styles from "../../styles/signupStyles.module.css";
+import { API_URL } from "../../config";
 
 function UploadReelSection({ setUserDetails,activateTrigger }) {
   const [isMessageVisible, setMessageVisible] = useState(false);
@@ -27,7 +28,7 @@ function UploadReelSection({ setUserDetails,activateTrigger }) {
     formData.append("postType", "reel");
     if ([...formData.keys()].length > 0) {
       const response = await fetch(
-        "http://localhost:5000/upload/uploadContent",
+        `${API_URL}/upload/uploadContent`,
         {
           method: "POST",
           body: formData,

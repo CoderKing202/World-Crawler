@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import style from "../styles/profileStyles.module.css"
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config";
 
 function FollowerList({ userDetails, closePopUp }) {
   const [followersList, setFollowersList] = useState([]);
@@ -8,7 +9,7 @@ function FollowerList({ userDetails, closePopUp }) {
   useEffect(() => {
     (async () => {
       const response = await fetch(
-        `http://localhost:5000/user/getFollowers?username=${userDetails.user.username}`,
+        `${API_URL}/user/getFollowers?username=${userDetails.user.username}`,
       );
       const result = await response.json();
       if (result.success) {

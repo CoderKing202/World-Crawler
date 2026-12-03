@@ -1,173 +1,193 @@
-#ScrollDetector{
+
+/* Scroll detector */
+#ScrollDetector {
     height: 10px;
     width: 100px;
-    /* border: 2px solid red; */
-    /* background-color: red; */
     flex-shrink: 0;
 }
-.captions{
-      color: red;
-  font-weight: bold;
-  pointer-events: auto;
-  cursor: pointer;
+
+/* Captions */
+.captions {
+    color: red;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-/* Here styles of Home page is present */
-#postWidget{
- /* display: flex; */
- overflow-wrap: anywhere;
- /* padding-left: 10px; */
- position: relative;
- 
-}
-#postWidget>div{
-    margin-inline: 5px;   
-    display: inline;
-}
-#postWidget>form{
-    display: inline;
-}
-#postWidget>span{
-    margin-left: 5px;
-    font-size: 40px;
-}
-
-#homeMain{
+/* Home page */
+#homeMain {
     padding-top: 71px;
     background-color: #f8e1e7;
-    height: 93.5vh;    
+    height: 93.5vh;
+    box-sizing: border-box;
     overflow: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
 }
-#imgLogo{
+
+/* Logo */
+#imgLogo {
     display: flex;
     align-items: center;
-    font-size: 100px;
     justify-content: center;
-    /* cursor: pointer; */
+    font-size: clamp(35px, 7vw, 100px);
     margin-bottom: 30px;
 }
-#imgLogo img{
-    height: 12vh;
-    margin-bottom: 0px;
-}
-/* body{
-        background-color: #f8e1e7;
-} */
 
-#homeBox{
-    background-color:#f8e1e7;height:100vh
+#imgLogo img {
+    height: 12vh;
+    max-height: 90px;
+    width: auto;
+    margin-bottom: 0;
 }
-/* styling posts*/
-#homeMain .post{
+
+/* Home container */
+#homeBox {
+    background-color: #f8e1e7;
+    min-height: 100vh;
+}
+
+/* Individual post */
+#homeMain .post {
     border: 2px solid black;
-    /* height: 900px; */
+    box-sizing: border-box;
     flex-shrink: 0;
-    margin-bottom:50px;
-    width: 750px;
-    font-size: 35px;
+    margin-bottom: 35px;
+
+    width: min(750px, calc(100% - 30px));
+
+    font-size: 18px;
     overflow-wrap: anywhere;
 }
 
-#homeMain .post:nth-last-child(2){
-    margin-bottom:0px;
-}
-.postOwnerInfo{
+/* Post owner information */
+.postOwnerInfo {
     display: flex;
     align-items: center;
-    font-size: 70px;
-    padding-left: 10px;
-    /* border: 2px solid black; */
-    height: 100px;
+    gap: 10px;
+
+    min-height: 85px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+
+    font-size: clamp(18px, 3vw, 30px);
 }
-.postOwnerInfo img{
-    /* border: 1px solid black; */
-    height: 90px;
-    width: 90px;
-    margin-right: 7px;
+
+.postOwnerInfo img {
+    height: 55px;
+    width: 55px;
+    flex-shrink: 0;
     border-radius: 50%;
+    object-fit: cover;
     cursor: pointer;
 }
 
-.postOwnerInfo span{
+.postOwnerInfo span {
     cursor: pointer;
+    overflow-wrap: anywhere;
 }
 
-.postContent{
-    height: 660px;
-    /* border: 2px solid blue; */
-    background-color: #F0F2F5;
-
-}
-
-.postContent img,.postContent video{
-    height: 100%;
+/* Post media */
+.postContent {
     width: 100%;
+    aspect-ratio: 750 / 660;
+    background-color: #F0F2F5;
+    overflow: hidden;
+}
+
+.postContent img,
+.postContent video {
+    display: block;
+    width: 100%;
+    height: 100%;
     object-fit: fill;
     cursor: pointer;
 }
 
-@media(max-width:1023px){
+/* Post widgets and caption */
+#postWidget {
+    position: relative;
+    overflow-wrap: anywhere;
+    padding: 10px;
+    box-sizing: border-box;
+    font-size: 17px;
+}
 
- .postOwnerInfo{
-    border: 2px solid green;
-    height: 70px;
-    
+#postWidget > div {
+    margin-inline: 5px;
+    display: inline;
 }
-.postOwnerInfo img{
-    height: 60px;
-    width: 60px;
+
+#postWidget > form {
+    display: inline;
 }
- #homeMain{
-    padding-top: 67px;
-    height: 87vh;    
-}  
+
+#postWidget > span {
+    margin-left: 5px;
+    font-size: 20px;
 }
-@media(max-width:852px){
-    .post{
-        width: 85vw;
-        /* height: 700px; */
+
+/* Tablet */
+@media (max-width: 1023px) {
+    #homeMain {
+        padding-top: 67px;
+        height: 87vh;
     }
-    
-.postOwnerInfo{
-    font-size: 50px;
-}
-.postOwnerInfo img{
-    height: 60px;
-    width: 60px;
-}
-    /* styling posts*/
 
-    
-
-
-}
-
-
-@media(max-width:752px){
-    #imgLogo{
-        font-size: 50px;
+    .postOwnerInfo {
+        min-height: 70px;
     }
-    .postOwnerInfo{
-    border: 2px solid green;
-    height: 70px;
-}
 
-
-
-
-}
-@media(max-width:427px){
-    #imgLogo{
-        font-size: 35px;
+    .postOwnerInfo img {
+        height: 50px;
+        width: 50px;
     }
- 
 }
-/* @media(max-width:530px){
- .post{
-     width: 85vw;
-  height: 500px;  
-} 
-} */
+
+/* Mobile */
+@media (max-width: 600px) {
+    #homeMain .post {
+        width: calc(100% - 20px);
+        margin-bottom: 25px;
+    }
+
+    .postOwnerInfo {
+        min-height: 60px;
+        padding: 6px 10px;
+        font-size: 18px;
+    }
+
+    .postOwnerInfo img {
+        height: 42px;
+        width: 42px;
+    }
+
+    .postContent {
+        aspect-ratio: 1 / 1;
+    }
+
+    #postWidget {
+        font-size: 15px;
+        padding: 8px;
+    }
+
+    #postWidget > span {
+        font-size: 17px;
+    }
+}
+
+/* Very small mobile screens */
+@media (max-width: 370px) {
+    #homeMain .post {
+        width: calc(100% - 12px);
+    }
+
+    .postOwnerInfo {
+        font-size: 16px;
+    }
+
+    .postOwnerInfo img {
+        height: 38px;
+        width: 38px;
+    }
+}

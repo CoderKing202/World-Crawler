@@ -15,6 +15,7 @@ import { useState } from "react";
 import User from "./components/User";
 import Messages from "./components/Messages";
 import Activity from "./components/UserActivity.jsx";
+import { API_URL } from "./config.js";
 
 function App() {
   const [isLogin, setLogin] = useState(false);
@@ -22,7 +23,7 @@ function App() {
   useEffect(() => {
     // const
     (async () => {
-      const response = await fetch("http://localhost:5000/user/isLogin", {
+      const response = await fetch(`${API_URL}/user/isLogin`, {
         method: "POST",
         credentials: "include",
       });

@@ -48,3 +48,41 @@
     border: 2px solid #2563EB;
     color: #1D4ED8;
 }
+
+/* Search Bar in conversation style*/
+
+
+.searchBar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 12px;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+}
+
+.searchInput {
+    width: 100%;
+    height: 42px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background-color: white;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.searchInput:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+.noConversations {
+    padding: 15px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Search Bar in conversation style*/

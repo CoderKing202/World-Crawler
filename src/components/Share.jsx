@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import style from "../styles/uploadedContents.module.css";
 import { Link, useNavigate } from "react-router-dom";
+import { API_URL, SITE_URL } from "../config";
 
 function Share({
   shareBoxStatus,
@@ -37,7 +38,7 @@ function Share({
     setCommentBoxStatus(false);
     setShareBoxStatus(true);
     setIsLoginLike(false);
-    const response = await fetch("http://localhost:5000/upload/getShareList", {
+    const response = await fetch(`${API_URL}/upload/getShareList`, {
       credentials: "include",
     });
     const result = await response.json();
@@ -68,7 +69,7 @@ function Share({
 
   useEffect(() => {
     (async () => {
-      const response = await fetch("http://localhost:5000/user/isLogin", {
+      const response = await fetch(`${API_URL}/user/isLogin`, {
         method: "POST",
         credentials: "include",
       });
@@ -88,7 +89,7 @@ function Share({
     //   username,
     // });
     setLoading(true);
-    const response = await fetch("http://localhost:5000/upload/shareContents", {
+    const response = await fetch(`${API_URL}/upload/shareContents`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -161,8 +162,7 @@ function Share({
                       src={conversation.participants.profileImage}
                       alt="Share Area"
                       onError={(e) => {
-                        e.target.src =
-                          "http://localhost:5173/World-Crawler/defaultUserImage.jpg";
+                        e.target.src = `${SITE_URL}/World-Crawler/defaultUserImage.jpg`;
                       }}
                     />
                     <span>{conversation.participants.username}</span>

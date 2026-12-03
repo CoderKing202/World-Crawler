@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import styles from "../styles/messageStyle.module.css";
 import socket from "../../socket.js";
 import Conversations from "./Conversations";
+import { API_URL } from "../config.js";
 
 function Messages({ isLogin }) {
   const navigate = useNavigate();
@@ -33,7 +34,7 @@ function Messages({ isLogin }) {
   (async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/user/isLogin",
+        `${API_URL}/user/isLogin`,
         {
           method: "POST",
           credentials: "include",
@@ -64,7 +65,7 @@ function Messages({ isLogin }) {
     (async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/messages/${username}`,
+          `${API_URL}/messages/${username}`,
           { credentials: "include" }
         );
 
@@ -95,7 +96,7 @@ function Messages({ isLogin }) {
     if (!username || !message.trim()) return;
 
     try {
-      const response = await fetch("http://localhost:5000/message", {
+      const response = await fetch(`${API_URL}/message`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },

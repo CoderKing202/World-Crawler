@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { useEffect } from "react";
 import style from "../styles/uploadedContents.module.css";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config";
+
 
 function Like({ likeStyle, isLoginLike, setIsLoginLike, mediaSrc, type }) {
   const [likeStatus, setLikeStatus] = useState(false);
@@ -24,7 +26,7 @@ function Like({ likeStyle, isLoginLike, setIsLoginLike, mediaSrc, type }) {
     if (isLogin) {
       if (likeStatus === false) {
         const response = await fetch(
-          "http://localhost:5000/upload/likeContent",
+          `${API_URL}/upload/likeContent`,
           {
             method: "POST",
             body: JSON.stringify({ src: mediaSrc }),
@@ -40,7 +42,7 @@ function Like({ likeStyle, isLoginLike, setIsLoginLike, mediaSrc, type }) {
         }
       } else {
         const response = await fetch(
-          "http://localhost:5000/upload/unLikeContent",
+          `${API_URL}/upload/unLikeContent`,
           {
             method: "POST",
             body: JSON.stringify({ src: mediaSrc }),
@@ -64,7 +66,7 @@ function Like({ likeStyle, isLoginLike, setIsLoginLike, mediaSrc, type }) {
 
   useEffect(() => {
     (async () => {
-      const loginResponse = await fetch("http://localhost:5000/user/isLogin", {
+      const loginResponse = await fetch(`${API_URL}/user/isLogin`, {
         method: "POST",
         credentials: "include",
       });
@@ -73,7 +75,7 @@ function Like({ likeStyle, isLoginLike, setIsLoginLike, mediaSrc, type }) {
       setLogin(loginResult.isLogin);
       if (loginResult.isLogin) {
         const response = await fetch(
-          `http://localhost:5000/upload/likeStatus?src=${mediaSrc}`,
+          `${API_URL}/upload/likeStatus?src=${mediaSrc}`,
           {
             credentials: "include",
             // body: JSON.stringify({ src: mediaSrc })
@@ -81,7 +83,7 @@ function Like({ likeStyle, isLoginLike, setIsLoginLike, mediaSrc, type }) {
         );
         const result = await response.json();
         if (result.success) {
-          // console.log(`http://localhost:5000/upload/likeStatus?src=${mediaSrc}`)
+          // console.log(`${API_URL}/upload/likeStatus?src=${mediaSrc}`)
           setLikeStatus(result.liked);
         }
       }
